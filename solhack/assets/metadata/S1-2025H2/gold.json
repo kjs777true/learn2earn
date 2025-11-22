@@ -1,0 +1,22 @@
+{
+  "name": "Bluenode • Gold (S1-2025H2)",
+  "symbol": "BLN",
+  "description": "Bluenode Q&A season achievement NFT",
+  "seller_fee_basis_points": 0,
+  "image": "ipfs://<gold_image_cid>",
+  "attributes": [
+    { "trait_type": "Tier", "value": "Gold" },
+    { "trait_type": "Season", "value": "S1-2025H2" },
+    { "trait_type": "ScoreThreshold", "value": 10 }
+  ],
+  "properties": {
+    "files": [
+      { "uri": "ipfs://<gold_image_cid>", "type": "image/png" }
+    ],
+    "category": "image"
+  }
+}
+
+
+
+

@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  wallet        String   @id
+  totalAnswers  Int      @default(0)
+  highestTier   Int      @default(0) // 0 none, 1 bronze, 2 silver, 3 gold, 4 legend
+  updatedAt     DateTime @updatedAt
+  answers       Answer[]
+  redemptions   Redemption[]
+}
+
+model Question {
+  id        Int       @id @default(autoincrement())
+  title     String
+  body      String
+  createdAt DateTime  @default(now())
+  answers   Answer[]
+}
+
+model Answer {
+  id         Int       @id @default(autoincrement())
+  questionId Int
+  wallet     String
+  body       String
+  createdAt  DateTime  @default(now())
+
+  question   Question  @relation(fields: [questionId], references: [id])
+  user       User      @relation(fields: [wallet], references: [wallet])
+}
+
+model Redemption {
+  id        Int      @id @default(autoincrement())
+  wallet    String
+  season    String
+  tier      Int
+  mint      String
+  tx        String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [wallet], references: [wallet])
+
+  @@unique([wallet, season, tier])
+}
+
+model Nonce {
+  nonce     String   @id
+  createdAt DateTime @default(now())
+}
+
+
